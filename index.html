@@ -3811,7 +3811,7 @@ body.spectating .app {
         +0.5 TON на баланс за каждого друга, арендовавшего первый сервер.
       </div>
       <div class="copy-box mono" style="margin-bottom:11px">
-        <span id="refLinkText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">https://t.me/TonPain_bot</span>
+        <span id="refLinkText" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">https://t.me/TonPainBot</span>
         <button class="btn btn-xs" onclick="copyRefLink()" data-i18n="btn_copy">Копировать</button>
       </div>
       <button class="btn btn-primary btn-full" onclick="shareRefLink()" data-i18n="btn_share">Отправить приглашение в Telegram</button>
@@ -5575,7 +5575,7 @@ function initTonConnect() {
   if (tonConnectUI || !window.TON_CONNECT_UI) return;
   ensureTonConnectOwnerSync();
   try {
-    const botU = (S && S.config && S.config.bot_username) ? S.config.bot_username : "TonPain_bot";
+    const botU = (S && S.config && S.config.bot_username) ? S.config.bot_username : "TonPainBot";
     tonConnectUI = new window.TON_CONNECT_UI.TonConnectUI({
       manifestUrl: getTonConnectManifestUrl(),
       uiPreferences: { theme: isLightTheme() ? "LIGHT" : "DARK" },
@@ -6260,7 +6260,7 @@ function renderShop() {
 
 function renderFriends() {
   const u = S.user;
-  const botU = S.config.bot_username || "TonPain_bot";
+  const botU = S.config.bot_username || "TonPainBot";
   const link = (u.ref_link && /^https:\/\/t\.me\//i.test(u.ref_link))
     ? u.ref_link
     : `https://t.me/${botU}?start=ref${u.tg_id}`;
