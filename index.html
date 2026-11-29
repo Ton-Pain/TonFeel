@@ -18,6 +18,7 @@
 
   /* Optical Glass Rim & Specular Reflections */
   --hairline: rgba(255, 255, 255, 0.09);
+  --sep: rgba(255, 255, 255, 0.09);
   --hairline-strong: rgba(255, 255, 255, 0.16);
   --specular-top: inset 0 0.5px 0 rgba(255, 255, 255, 0.26);
   --specular-soft: inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
@@ -1234,6 +1235,12 @@ body.sheet-dragging .app {
   border-color: rgba(48, 209, 88, 0.32);
   color: var(--green);
 }
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: var(--text);
+}
+.btn-secondary:active { background: rgba(255, 255, 255, 0.16); }
 .btn-danger-ghost {
   background: var(--red-soft);
   border-color: rgba(255, 69, 58, 0.26);
@@ -1774,11 +1781,12 @@ body.sheet-dragging .app {
   align-items: center;
   justify-content: space-between;
   gap: 11px;
-  padding: 12px 14px;
+  padding: 13px 15px;
   margin-bottom: 12px;
   cursor: pointer;
-  border-color: rgba(255, 255, 255, 0.095);
-  background: #141416;
+  border-color: rgba(255, 255, 255, 0.13);
+  background: linear-gradient(180deg, rgba(32, 32, 37, 0.86) 0%, rgba(21, 21, 25, 0.88) 100%);
+  box-shadow: inset 0 0.75px 0 rgba(255, 255, 255, 0.22), 0 10px 26px rgba(0, 0, 0, 0.42);
   transition: transform 0.2s var(--spring), background 0.16s;
 }
 .gift-hero-strip:active { transform: scale(0.98); }
@@ -1827,8 +1835,9 @@ body.sheet-dragging .app {
   gap: 12px;
   padding: 13px 14px;
   border-radius: 18px;
-  background: #1c1c1f;
-  border: 0.5px solid rgba(255, 255, 255, 0.10);
+  background: linear-gradient(180deg, rgba(36, 36, 42, 0.84) 0%, rgba(24, 24, 29, 0.88) 100%);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0.75px 0 rgba(255, 255, 255, 0.20);
   margin-bottom: 10px;
 }
 .gift-calc-thumb {
@@ -3139,6 +3148,7 @@ body.spectating .app {
   --surface-solid: #ffffff;
   --surface-inset: rgba(0, 0, 0, 0.04);
   --hairline: rgba(0, 0, 0, 0.08);
+  --sep: rgba(0, 0, 0, 0.08);
   --hairline-strong: rgba(0, 0, 0, 0.14);
   --specular-top: inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
   --specular-soft: inset 0 0.5px 0 rgba(255, 255, 255, 0.75);
@@ -3251,6 +3261,11 @@ body.spectating .app {
   background: var(--green-soft);
   border-color: rgba(31, 168, 69, 0.28);
   color: #137a2f;
+}
+[data-theme="light"] .btn-secondary {
+  background: rgba(0, 0, 0, 0.055);
+  border-color: rgba(0, 0, 0, 0.10);
+  color: #111114;
 }
 [data-theme="light"] .btn-danger-ghost {
   background: var(--red-soft);
@@ -4251,7 +4266,7 @@ body.spectating .app {
 
     <!-- VERSION FOOTER (1x tap admin trigger) -->
     <div style="text-align:center;margin:22px 0 8px;user-select:none">
-      <span id="appVersionTap" onclick="onVersionTap()" style="font-size:11.5px;color:var(--text-3);padding:6px 14px;cursor:pointer">TonPain v11.0</span>
+      <span id="appVersionTap" onclick="onVersionTap()" style="font-size:11.5px;color:var(--text-3);padding:6px 14px;cursor:pointer">TonPain v11.2</span>
     </div>
   </section>
 
@@ -11642,14 +11657,26 @@ function renderAdminBody(animateTabPill = false) {
 
         <div class="adm-metric-grid">
           <div class="adm-metric">
-            <div class="adm-metric-l">Принято подарков</div>
-            <div class="adm-metric-v num">${gst.total_gifts}</div>
+            <div class="adm-metric-l">Реальный доход</div>
+            <div class="adm-metric-v num" style="color:var(--green)">${Number(gst.real_ton || 0).toFixed(2)} TON</div>
+            <div class="adm-metric-s num">${fmtUsd(gst.real_ton || 0)} · ${gst.total_gifts} шт.</div>
           </div>
           <div class="adm-metric">
-            <div class="adm-metric-l">Зачислено</div>
-            <div class="adm-metric-v num" style="color:var(--green)">${gst.total_ton.toFixed(2)} TON</div>
-            <div class="adm-metric-s num">${fmtUsd(gst.total_ton)}</div>
+            <div class="adm-metric-l">Начислено юзерам</div>
+            <div class="adm-metric-v num">${Number(gst.total_ton || 0).toFixed(2)} TON</div>
+            <div class="adm-metric-s num">${fmtUsd(gst.total_ton || 0)}</div>
           </div>
+        </div>
+
+        <div class="adm-card">
+          <div class="row-between" style="margin-bottom:6px">
+            <div style="min-width:0">
+              <div style="font-weight:600;font-size:13.5px">Флоры MRKT</div>
+              <div class="tx-meta mono">${esc(gst.floors_source || "base")} · ${Number(gst.floors_count || 0)} колл.${gst.floors_updated_at ? " · " + fmtTime(gst.floors_updated_at) : ""}</div>
+            </div>
+            <button class="btn btn-primary btn-xs" style="flex-shrink:0" onclick="admRefreshGiftFloors(this)">Обновить</button>
+          </div>
+          ${gst.floors_error ? `<div style="font-size:11px;color:var(--amber)">${esc(gst.floors_error)}</div>` : ""}
         </div>
 
         <div class="adm-card">
@@ -11985,6 +12012,25 @@ async function admPollRelayerGifts(btnEl) {
   } catch(e) {
     haptic("error");
     showToast(e.message || "Ошибка проверки", "err");
+  } finally {
+    setBtnLoading(btnEl, false);
+  }
+}
+
+async function admRefreshGiftFloors(btnEl) {
+  haptic("medium");
+  setBtnLoading(btnEl, true);
+  try {
+    const r = await apiPost("/api/admin/gifts/refresh_floors", { force_reauth: true }, 45000);
+    if (r && r.gifts) adminGiftsData = r.gifts;
+    myGiftsCache = null;
+    giftCatalogCache = null;
+    renderAdminBody(false);
+    haptic("success");
+    showToast(r.message || "Флоры обновлены", "ok");
+  } catch(e) {
+    haptic("error");
+    showToast(e.message || "Ошибка обновления флоров", "err");
   } finally {
     setBtnLoading(btnEl, false);
   }
@@ -12906,7 +12952,8 @@ function renderAdminMirrorsViewHtml() {
 
             <div class="adm-mir-actions">
               <button class="btn btn-xs" onclick="toggleAdmMirrorUsers(${m.id})">${isExp ? "Скрыть людей" : `Люди (${m.users_count})`}</button>
-              ${botUrl ? `<button class="btn btn-xs" onclick="copyText('${escJsAttr(botUrl)}', 'Ссылка зеркала скопирована')">Ссылка</button>` : ""}
+              ${botUrl ? `<button class="btn btn-xs" onclick="copyText('${escJsAttr(botUrl)}', 'Ссылка партнёра скопирована')">Партнёру</button>` : ""}
+              ${m.backup_own_url ? `<button class="btn btn-primary btn-xs" onclick="copyText('${escJsAttr(m.backup_own_url)}', 'Твоя резервная ссылка (0% партнёру) скопирована')">Моя (0%)</button>` : ""}
               <button class="btn btn-xs" onclick="toggleAdmMirrorForm(${m.id})">Изм.</button>
               <button class="btn btn-danger-ghost btn-xs" onclick="confirmDeleteMirror(${m.id}, '${escJsAttr(botHandle)}')">Удалить</button>
             </div>
