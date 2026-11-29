@@ -6198,7 +6198,7 @@ function renderAll(prevBal = null) {
   // Discount strip on Home: only shown if user already upgraded AND has an extra active discount
   // (Welcome −50% + live timer is integrated cleanly into the Speed card for Shared-0 users)
   const bEl = $("firstDiscountBanner");
-  const hasPaidNode = (S.servers || []).some((s) => !s.is_starter);
+  const hasPaidNode = (S.servers || []).some((s) => !s.is_starter && Number(s.tier_id) >= 0);
   const discPct = u.discount ? u.discount.active_pct : 0;
   if ((u.first_server_bought || hasPaidNode) && discPct > 0) {
     bEl.classList.remove("hidden");
@@ -6427,6 +6427,8 @@ function renderServers() {
     } else {
       if (s.is_nft_bonus || Number(s.tier_id) === -2) {
         stChip = `<span class="status-chip">${LANG === "en" ? "NFT Bonus · Online" : "NFT-бонус · Онлайн"}</span>`;
+      } else if (s.is_drop_bonus || Number(s.tier_id) === -3) {
+        stChip = `<span class="status-chip accent">${LANG === "en" ? "Gift · Online" : "Подарок · Онлайн"}</span>`;
       }
       progBar = `
         <div class="bar-track" style="margin-top:10px">
@@ -6473,7 +6475,7 @@ function renderServers() {
 function renderHomeSpeedCard() {
   const el = $("homeSpeedCompareCard");
   if (!el || !S || !S.user || !Array.isArray(S.catalog)) return;
-  const hasPaid = (S.servers || []).some((s) => !s.is_starter);
+  const hasPaid = (S.servers || []).some((s) => !s.is_starter && Number(s.tier_id) >= 0);
   if (S.user.first_server_bought || hasPaid) {
     el.classList.add("hidden");
     return;
